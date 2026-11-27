@@ -1,362 +1,87 @@
+<!-- Declare this document as HTML5. -->
 <!DOCTYPE html>
-<html lang="zh-CN">
+<!-- Set the document language to English. -->
+<html lang="en">
+<!-- Begin the document head section. -->
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="一份成都旅行灵感指南：从熊猫基地到宽窄巷子，发现蓉城的慢生活与烟火气。">
-  <title>成都漫游指南 · 在蓉城，慢下来</title>
-  <style>
-    :root {
-      --ink: #20352d;
-      --muted: #6f7c72;
-      --green: #526e50;
-      --pale: #f5f3ec;
-      --orange: #d9774c;
-      --line: rgba(32, 53, 45, .13);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--pale);
-      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-
-    header {
-      position: absolute;
-      z-index: 2;
-      top: 0;
-      left: 0;
-      width: 100%;
-      color: #fff;
-    }
-    .nav {
-      min-height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,.28);
-    }
-    .brand {
-      font-family: Georgia, "Noto Serif SC", serif;
-      font-size: 19px;
-      letter-spacing: .12em;
-    }
-    .brand span { color: #e8c3a2; }
-    .nav-links { display: flex; gap: 34px; font-size: 13px; color: rgba(255,255,255,.84); }
-    .nav-links a:hover { color: #fff; }
-
-    .hero {
-      min-height: 690px;
-      height: min(790px, 94vh);
-      display: flex;
-      align-items: center;
-      color: #fff;
-      background:
-        linear-gradient(90deg, rgba(20,36,31,.78) 0%, rgba(20,36,31,.39) 54%, rgba(20,36,31,.06) 100%),
-        linear-gradient(0deg, rgba(20,36,31,.28), transparent 45%),
-        url("https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=2200&q=85") center 48% / cover;
-    }
-    .hero-content { padding-top: 55px; max-width: 650px; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: #e5c4a4;
-      font-size: 12px;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
-    h1 {
-      margin: 25px 0 18px;
-      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
-      font-size: clamp(54px, 8vw, 94px);
-      font-weight: 500;
-      letter-spacing: .08em;
-      line-height: 1.12;
-    }
-    h1 small {
-      display: block;
-      margin-top: 12px;
-      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: clamp(17px, 2.4vw, 24px);
-      font-weight: 300;
-      letter-spacing: .3em;
-    }
-    .hero-copy { max-width: 430px; color: rgba(255,255,255,.8); font-size: 15px; line-height: 2; }
-    .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 32px; }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0 23px;
-      border: 1px solid #e6c6a8;
-      color: #fff;
-      font-size: 13px;
-      letter-spacing: .08em;
-      transition: background .2s, color .2s;
-    }
-    .button:hover { color: var(--ink); background: #e6c6a8; }
-    .text-link { font-size: 13px; color: rgba(255,255,255,.83); }
-    .scroll-note {
-      position: absolute;
-      right: max(24px, calc((100% - 1120px) / 2));
-      bottom: 40px;
-      writing-mode: vertical-rl;
-      color: rgba(255,255,255,.72);
-      font-size: 11px;
-      letter-spacing: .18em;
-    }
-    .scroll-note::after { content: ""; display: inline-block; height: 42px; width: 1px; margin: 12px auto 0; background: currentColor; }
-
-    section { padding: 104px 0; }
-    .intro {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 90px;
-      align-items: start;
-    }
-    .section-label { color: var(--orange); font-size: 11px; letter-spacing: .2em; }
-    .intro h2, .section-heading h2 {
-      margin: 16px 0 0;
-      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
-      font-size: clamp(34px, 4vw, 49px);
-      font-weight: 500;
-      letter-spacing: .04em;
-      line-height: 1.35;
-    }
-    .intro-copy { padding-top: 30px; color: var(--muted); font-size: 15px; line-height: 2.15; }
-    .intro-copy p { margin: 0 0 15px; }
-    .intro-note { color: var(--ink); font-family: Georgia, serif; font-size: 13px; letter-spacing: .08em; }
-
-    .places { background: #ebe9e0; }
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 44px;
-    }
-    .section-heading p { max-width: 300px; margin: 0 0 6px; color: var(--muted); font-size: 13px; line-height: 1.9; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .card { min-width: 0; }
-    .card-image {
-      position: relative;
-      overflow: hidden;
-      height: 310px;
-      background: #d9d8ca;
-    }
-    .card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
-    .card:hover .card-image img { transform: scale(1.04); }
-    .card-number {
-      position: absolute;
-      top: 15px;
-      left: 15px;
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(255,255,255,.72);
-      color: white;
-      font-family: Georgia, serif;
-      font-size: 13px;
-    }
-    .card-info { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 19px 0 0; }
-    .card h3 { margin: 0; font-family: Georgia, "Noto Serif SC", serif; font-size: 21px; font-weight: 500; }
-    .card-info span { color: var(--orange); font-size: 11px; letter-spacing: .1em; }
-    .card p { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
-
-    .quote {
-      position: relative;
-      overflow: hidden;
-      padding: 92px 0;
-      color: white;
-      background: var(--green);
-    }
-    .quote::after {
-      position: absolute;
-      top: -105px;
-      right: 7%;
-      color: rgba(255,255,255,.06);
-      content: "蓉";
-      font-family: "Noto Serif SC", serif;
-      font-size: 400px;
-      line-height: 1;
-    }
-    .quote-inner { position: relative; z-index: 1; max-width: 760px; text-align: center; margin: 0 auto; }
-    .quote-mark { color: #e7c2a0; font-family: Georgia, serif; font-size: 54px; line-height: .8; }
-    blockquote {
-      margin: 23px 0 20px;
-      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
-      font-size: clamp(24px, 3.2vw, 37px);
-      font-weight: 400;
-      letter-spacing: .08em;
-      line-height: 1.7;
-    }
-    .quote-caption { color: rgba(255,255,255,.65); font-size: 12px; letter-spacing: .12em; }
-
-    .plan-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; }
-    .plan-intro p { margin-top: 22px; color: var(--muted); font-size: 14px; line-height: 2; }
-    .day { display: grid; grid-template-columns: 90px 1fr; gap: 25px; padding: 20px 0; border-top: 1px solid var(--line); }
-    .day:last-child { border-bottom: 1px solid var(--line); }
-    .day-label { color: var(--orange); font-family: Georgia, serif; font-size: 13px; letter-spacing: .08em; }
-    .day h3 { margin: 0 0 8px; font-size: 15px; font-weight: 500; }
-    .day p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
-
-    footer { padding: 28px 0; background: #e9e7de; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 11px; letter-spacing: .06em; }
-    .footer-inner strong { color: var(--ink); font-family: Georgia, serif; font-weight: 500; }
-
-    @media (max-width: 760px) {
-      .wrap { width: min(100% - 36px, 540px); }
-      .nav { min-height: 68px; }
-      .nav-links { gap: 15px; font-size: 12px; }
-      .nav-links a:last-child { display: none; }
-      .hero { min-height: 620px; height: 86vh; background-position: 58% center; }
-      .hero-content { padding-top: 30px; }
-      .scroll-note { display: none; }
-      section { padding: 74px 0; }
-      .intro, .plan-grid { grid-template-columns: 1fr; gap: 20px; }
-      .intro-copy { padding-top: 0; }
-      .section-heading { align-items: start; flex-direction: column; margin-bottom: 30px; }
-      .cards { grid-template-columns: 1fr; gap: 35px; }
-      .card-image { height: min(380px, 75vw); }
-      .quote { padding: 70px 0; }
-      .day { grid-template-columns: 68px 1fr; gap: 15px; }
-      .footer-inner { flex-direction: column; gap: 8px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
-  </style>
+    <!-- Use the UTF-8 character encoding. -->
+    <meta charset="UTF-8">
+    <!-- Make the page responsive on mobile devices. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Set the text shown in the browser tab. -->
+    <title>全体奶家人集合</title>
+<!-- Close the document head section. -->
 </head>
+<!-- Begin the visible page content. -->
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#" aria-label="成都漫游指南首页">CHENGDU<span> / </span>成都</a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="#about">认识成都</a>
-        <a href="#places">必去之地</a>
-        <a href="#itinerary">行程灵感</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-content">
-        <span class="eyebrow">A SLOW JOURNEY · 2026</span>
-        <h1 id="hero-title">成都<small>在蓉城，慢下来</small></h1>
-        <p class="hero-copy">去看圆滚滚的熊猫，逛一逛老街巷，再坐进茶馆里，把时光交给一盏盖碗茶。</p>
-        <div class="hero-actions">
-          <a class="button" href="#places">开启成都漫游</a>
-          <a class="text-link" href="#about">先认识这座城&nbsp; ↘</a>
-        </div>
-      </div>
-      <span class="scroll-note" aria-hidden="true">向下探索</span>
-    </section>
-
-    <section id="about">
-      <div class="wrap intro">
-        <div>
-          <span class="section-label">01 / THE CITY</span>
-          <h2>巴适，是成都<br>最日常的浪漫。</h2>
-        </div>
-        <div class="intro-copy">
-          <p>这里有热气腾腾的火锅，也有竹椅上的闲适午后；有千年古堰的水声，也有夜色里亮起的街巷灯火。成都的迷人之处，不只在于抵达多少景点，更在于愿意为生活多留一点时间。</p>
-          <p>带上轻松的心情，从一碗早餐开始，走进这座既古老又鲜活的城市。</p>
-          <span class="intro-note">成都 · 四川，中国</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="places" id="places">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <span class="section-label">02 / PLACES TO GO</span>
-            <h2>把好时光，留在这里</h2>
-          </div>
-          <p>从自然奇观到城市街巷，挑几处喜欢的地方，慢慢感受成都。</p>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <div class="card-image">
-              <img src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&fit=crop&w=1000&q=82" alt="竹林中的大熊猫" loading="lazy">
-              <span class="card-number">01</span>
-            </div>
-            <div class="card-info"><h3>成都大熊猫繁育研究基地</h3><span>自然 · 亲子</span></div>
-            <p>清晨去看熊猫最活跃的模样，在翠绿竹林间遇见成都的可爱名片。</p>
-          </article>
-          <article class="card">
-            <div class="card-image">
-              <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1000&q=82" alt="传统街区中富有层次的建筑" loading="lazy">
-              <span class="card-number">02</span>
-            </div>
-            <div class="card-info"><h3>宽窄巷子</h3><span>街巷 · 人文</span></div>
-            <p>在青砖老院与新式小店之间穿行，找一间茶馆坐下，听街巷慢慢讲故事。</p>
-          </article>
-          <article class="card">
-            <div class="card-image">
-              <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1000&q=82" alt="具有东方韵味的古建筑" loading="lazy">
-              <span class="card-number">03</span>
-            </div>
-            <div class="card-info"><h3>都江堰</h3><span>古迹 · 山水</span></div>
-            <p>走近两千多年前的水利智慧，沿江而行，感受人与自然相处的古老答案。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="quote" aria-label="成都旅行寄语">
-      <div class="wrap quote-inner">
-        <div class="quote-mark" aria-hidden="true">“</div>
-        <blockquote>旅行不必太赶，<br>在成都，慢一点刚刚好。</blockquote>
-        <span class="quote-caption">留一段空白，给不期而遇的成都</span>
-      </div>
-    </section>
-
-    <section id="itinerary">
-      <div class="wrap plan-grid">
-        <div class="plan-intro">
-          <span class="section-label">03 / A LITTLE PLAN</span>
-          <h2>三天，刚好遇见成都</h2>
-          <p>这是一份轻松的行程灵感。根据季节、开放时间和自己的步调，随时调整就好。</p>
-        </div>
-        <div>
-          <article class="day">
-            <span class="day-label">DAY 01</span>
-            <div><h3>从一杯茶开始</h3><p>人民公园喝茶 · 宽窄巷子闲逛 · 奎星楼街寻味</p></div>
-          </article>
-          <article class="day">
-            <span class="day-label">DAY 02</span>
-            <div><h3>去看软乎乎的朋友</h3><p>成都大熊猫繁育研究基地 · 东郊记忆 · 夜尝地道川味</p></div>
-          </article>
-          <article class="day">
-            <span class="day-label">DAY 03</span>
-            <div><h3>走进千年水脉</h3><p>都江堰 · 灌县古城 · 傍晚回到成都，留一顿火锅作结</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <strong>CHENGDU / 成都漫游指南</strong>
-      <span>愿你在成都，找到自己的慢节奏。</span>
-      <span>页面图片需联网加载 · 出行前请查询景点开放信息</span>
-    </div>
-  </footer>
+    <!-- Display the main page title. -->
+    <h1>清纯奶家人</h1>
+    <!-- Display the name of the image collection. -->
+    <h2>全体奶家人集合</h2>
+    <!-- Identify the first character category. -->
+    <h3>奶蛙</h3>
+    <!-- Display the first Milk Frog image at a width of 300 pixels. -->
+    <img src="奶蛙.jpg" width="300" alt="奶蛙">
+    <!-- Identify the second character category. -->
+    <h3>奶豆</h3>
+    <!-- Display the Milk Bean image at a width of 300 pixels. -->
+    <img src="奶蛋.jpg" width="300" alt="奶蛋">
+    <!-- Identify the third character category. -->
+    <h3>奶鼠</h3>
+    <!-- Display the Milk Mouse image at a width of 300 pixels. -->
+    <img src="奶鼠.jpg" width="300" alt="奶鼠">
+    <!-- Identify the fourth character category. -->
+    <h3>小奶蛙</h3>
+    <!-- Display the Small Milk Frog image at a width of 300 pixels. -->
+    <img src="小奶蛙.jpg" width="300" alt="小奶蛙">
+    <!-- Identify another category. -->
+    <h3>奶蛋</h3>
+    <!-- Display the second Milk Egg image at a width of 300 pixels. -->
+    <img src="奶蛋1.jpg" width="300" alt="奶蛋1">
+<!-- Begin the internal stylesheet. -->
+<style>
+/* Apply styles to the entire page body. */
+body
+ {
+    /* Set a pale yellow background color. */
+    background-color: #fffbe6;
+    /* Choose common sans-serif fonts for the page text. */
+    font-family: Arial, Helvetica, sans-serif;
+    /* Set the default text color. */
+    color: #333333;
+/* Close the body style rule. */
+}
+/* Style the main level-one heading. */
+h1 {
+    /* Set the heading text color. */
+    color: #c4702c;
+    /* Add a soft yellow shadow behind the heading. */
+    text-shadow: 3px 3px 6px #ffe680;
+/* Close the level-one heading style rule. */
+}
+/* Style the level-two heading. */
+h2 {
+    /* Set the level-two heading text color. */
+    color: #6b4423;
+/* Close the level-two heading style rule. */
+}
+/* Style the level-three headings. */
+h3 {
+    /* Set the level-three heading text color. */
+    color: #e68a2e;
+/* Close the level-three heading style rule. */
+}
+/* Close the internal stylesheet. */
+</style>
+  <!-- Add a line break before the first navigation link. -->
+  <br>
+  <!-- Link to the page about the birth of the Milk Frog. -->
+  <a href="2026112602.html">👉 奶蛙的诞生故事</a>
+  <!-- Add a line break before the second navigation link. -->
+  <br>
+  <!-- Link to the page introducing Milk Family culture. -->
+  <a href="2026112603.html">👉 奶家文化介绍</a>
+<!-- Close the visible page content. -->
 </body>
+<!-- Close the HTML document. -->
 </html>
